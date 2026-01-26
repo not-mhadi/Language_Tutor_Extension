@@ -12,7 +12,7 @@ with open('sentences.tsv', encoding='utf-8') as f:
         english = row[3].strip()
         pairs.append({'german': german, 'english': english})
 
-with open('tatoeba_de_en.json', 'w', encoding='utf-8') as f:
+with open('tatoeba_original_de_en.json', 'w', encoding='utf-8') as f:
     json.dump(pairs, f, ensure_ascii=False, indent=2)
 
 print(f"Saved {len(pairs)} German-English sentence pairs to tatoeba_de_en.json")

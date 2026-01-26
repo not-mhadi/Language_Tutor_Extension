@@ -4,7 +4,9 @@ node_modules/
 __pycache__/
 *.pem
 *.log
+*.tatoeba_original_de_en.json
 
 
 git config --global user.name "not-mhadi"
 git config --global user.email "hadiabid2024@gmail.com"
+tatoeba_original_de_en.json
