@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>German Learning Hub</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Particles background -->
+  <div class="particles" id="particles"></div>
+
+  <!-- Main container -->
+  <div class="container">
+    <!-- Top section with time and stats -->
+    <div class="top-section">
+      <div class="time-date">
+        <div class="time" id="time">00:00</div>
+        <div class="date" id="date">Loading...</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-item">
+          <div class="stat-value" id="todayCount">0</div>
+          <div class="stat-label">Today</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" id="totalCount">0</div>
+          <div class="stat-label">Total</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" id="streakCount">0</div>
+          <div class="stat-label">Streak</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main content area -->
+    <div class="main-content">
+      <!-- Left: Todo List -->
+      <div class="todo-panel">
+        <div class="panel-header">
+          <h3>📝 To-Do List</h3>
+        </div>
+        <div class="todo-input-container">
+          <input type="text" id="todoInput" placeholder="Add a task..." class="todo-input">
+          <button id="addTodoBtn" class="add-todo-btn">+</button>
+        </div>
+        <div class="todo-list" id="todoList"></div>
+      </div>
+
+      <!-- Center: Flashcard -->
+      <div class="flashcard-container">
+        <div class="flashcard">
+          <div class="difficulty-badge" id="difficulty">Intermediate</div>
+          <div class="german-text" id="german">Lade Sätze...</div>
+          <div class="english-text" id="english">Loading sentences...</div>
+          <div class="word-count" id="wordCount">0 words</div>
+          <div class="controls">
+            <button class="btn btn-primary" id="nextBtn">
+              <span>Next</span>
+              <span>→</span>
+            </button>
+            <button class="btn btn-secondary" id="speakBtn">🔊</button>
+            <button class="btn btn-secondary" id="favoriteBtn">⭐</button>
+            <button class="btn btn-secondary btn-icon" id="historyBtn">📚</button>
+            <button class="btn btn-secondary btn-icon" id="settingsBtn">⚙️</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Pomodoro Timer -->
+      <div class="pomodoro-panel">
+        <div class="pomodoro-widget">
+          <div class="pomodoro-mode-toggle">
+            <button class="mode-btn active" id="workModeBtn">Work</button>
+            <button class="mode-btn" id="breakModeBtn">Break</button>
+          </div>
+          <div class="pomodoro-display" id="pomodoroDisplay">25:00</div>
+          <div class="pomodoro-time-setter">
+            <button class="time-adjust-btn" id="decreaseTime">-</button>
+            <span class="time-setter-label">Minutes</span>
+            <button class="time-adjust-btn" id="increaseTime">+</button>
+          </div>
+          <div class="pomodoro-controls">
+            <button class="pomo-btn" id="pomodoroStart">▶</button>
+            <button class="pomo-btn" id="pomodoroReset">↻</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal" id="settingsModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title">Settings</h2>
+        <button class="close-btn" id="closeSettings">×</button>
+      </div>
+      <div class="setting-group">
+        <label class="setting-label">Daily Goal</label>
+        <input type="number" class="setting-input" id="dailyGoal" value="20" min="1" max="100">
+      </div>
+      <div class="setting-group">
+        <label class="setting-label">Pomodoro Duration (minutes)</label>
+        <input type="number" class="setting-input" id="pomodoroDuration" value="25" min="1" max="60">
+      </div>
+      <div class="setting-group">
+        <label class="setting-label">Auto-speak German</label>
+        <div class="toggle-switch" id="autoSpeak">
+          <div class="toggle-slider"></div>
+        </div>
+      </div>
+      <div class="setting-group">
+        <label class="setting-label">Background Theme</label>
+        <select class="setting-input" id="themeSelect">
+          <option value="gradient1">Wallpaper</option>
+          <option value="gradient2">Blue Ocean</option>
+          <option value="gradient3">Sunset</option>
+          <option value="gradient4">Forest</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- History Panel -->
+  <div class="history-panel" id="historyPanel">
+    <div class="history-header">
+      <h2 class="history-title">History</h2>
+      <button class="close-btn" id="closeHistory">×</button>
+    </div>
+    <div id="historyList"></div>
+  </div>
+
+  <!-- Keyboard shortcuts hint -->
+  <div class="shortcuts-hint" id="shortcutsHint">
+    Press Space for next • S to speak • H for history • T for timer
+  </div>
+
+  <script src="newtab.js"></script>
+</body>
+</html>

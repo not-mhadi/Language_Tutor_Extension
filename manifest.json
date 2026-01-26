@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "German Learning Hub",
+  "version": "2.0",
+  "description": "Professional German learning new tab with flashcards, stats, and tracking.",
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "permissions": []
+}

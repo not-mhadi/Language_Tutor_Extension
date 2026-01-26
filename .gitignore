@@ -1,0 +1,10 @@
+.DS_Store
+node_modules/
+.env
+__pycache__/
+*.pem
+*.log
+
+
+git config --global user.name "not-mhadi"
+git config --global user.email "hadiabid2024@gmail.com"
